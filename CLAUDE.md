@@ -21,7 +21,7 @@ It is hosted free on **GitHub Pages** at https://mannempumpsandvalves.github.io/
 - `details.wa` is the WhatsApp/phone number as digits with country code, e.g. `919154250638`.
 - `details.address` may contain `\n` line breaks.
 - `products[].cat` is the category; the category menu is built from the distinct values, so spell a category exactly the same on every product.
-- `products[].details` uses `\n` between lines, each written as `Label: value` (e.g. `Flow: up to 240 m³/h`, `Sizes: 20–160 mm OD`, `Joint: Socket fusion`). Cards show the first 3 rows; the rest appear under **Details**. Keep `desc` to one short sentence.
+- `products[].details` uses `\n` between lines, each written as `Label: value` (e.g. `Flow: up to 240 m³/h`, `Sizes: 20–160 mm OD`, `Joint: Socket fusion`). Cards show the name and the first 2 rows; the description and remaining rows appear under **Details**, so put the most important facts first. Keep `desc` to one short sentence.
 - `img` is either `""` or a path to a picture file in `images/products/` (e.g. `images/products/pert-socket.jpg`). Product pictures are kept as separate JPEG files, about 600–900 px wide, so `index.html` stays small. **Keep `index.html` under 1 MB**: the Admin "Publish changes" button reads it through the GitHub API, which stops returning file contents above 1 MB. Do not put base64 images in the data block.
 - `slides[].cat` links a slide to a product category; `slides[].art` picks the built-in drawing when `img` is empty.
 
