@@ -120,6 +120,28 @@ dialog.wide{width:min(760px,96vw)}.pmbox{padding:22px;display:grid;gap:14px}.pmh
 @media (max-width:860px){.nw-panel{grid-template-columns:1fr}.nw-main{padding:26px 20px 22px}}
 @media (max-width:520px){.nw-points{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.nw-pulse{animation:none}}
+.cp .nw-panel{grid-template-columns:1.35fr .65fr}
+.cp-table{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cp-row{display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:stretch;border-top:1px solid var(--line)}
+.cp-row>div{padding:11px 14px;display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.4}
+.cp-head{border-top:0;background:var(--alt)}.cp-head>div{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 14px}
+.cp-f{font-weight:600;color:var(--ink)}.cp-f .nw-ic{width:32px;height:32px;border-radius:8px}.cp-f .nw-ic svg{width:17px;height:17px}
+.cp-ppr{background:#f1f7ff;color:var(--ink);font-weight:600;border-left:2px solid var(--blue);border-right:1px solid var(--line)}
+.cp-head .cp-ppr{background:#e3efff}
+.cp-pill{background:var(--green);color:#fff;letter-spacing:.06em;padding:4px 10px;border-radius:999px;font-size:11.5px}
+.cp-gi{color:var(--muted)}
+.cp-mk{flex:none;width:20px;height:20px;border-radius:50%;padding:3px}.cp-mk.y{background:#1f9d55;fill:#fff}.cp-mk.n{background:#fde8e8;fill:var(--red)}
+.cp-row:not(.cp-head):hover>div{background-image:linear-gradient(rgba(27,143,224,.04),rgba(27,143,224,.04))}
+.cp-card{justify-content:flex-start;gap:14px;padding:30px 26px}
+.cp-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bcd6ff}
+.cp-card h3{color:#fff;font-size:24px;line-height:1.25;margin:0}
+.cp-facts{display:grid;gap:0;margin:4px 0 6px}
+.cp-facts div{padding:11px 0;border-top:1px solid rgba(255,255,255,.16)}
+.cp-facts dt{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#bcd6ff;font-weight:600}
+.cp-facts dd{margin:2px 0 0;font:700 24px/1.15 "Playfair Display",Georgia,serif;color:#fff;white-space:normal}
+.cp-btn{background:#fff;color:var(--green-d);border-color:#fff;align-self:flex-start;margin-top:auto}.cp-btn:hover{background:#e8f1ff}
+@media (max-width:860px){.cp .nw-panel{grid-template-columns:1fr}}
+@media (max-width:600px){.cp-row{grid-template-columns:1fr 1fr}.cp-row .cp-f{grid-column:1/-1;background:var(--alt);padding:8px 12px;font-size:13.5px}.cp-head>div:first-child{display:none}.cp-row>div{padding:10px 12px;font-size:13.5px}.cp-f .nw-ic{width:26px;height:26px}}
 @media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -146,13 +168,14 @@ dialog.wide{width:min(760px,96vw)}.pmbox{padding:22px;display:grid;gap:14px}.pmh
 <section class="alt" id="products"><div class="wrap"><h2>Our products</h2><p class="lead">Ask for sizes, pressure ratings and brands. We quote quickly and deliver locally.</p>
 <div class="adm" id="adm" hidden><strong>Admin mode</strong><button class="btn g small" id="add">Add product</button><button class="btn g small" id="adds">Add slide</button><label class="btn g small" style="cursor:pointer">Import products<input id="imp" type="file" accept=".csv,.json,.txt" hidden></label><button class="btn wa small" id="pub">Publish changes</button><span id="am" role="status">Edit products and details, then publish to update the live site.</span></div><div class="filter"><label>Category<select id="cat"></select></label></div><div class="grid pgrid" id="pg"></div><p id="none" class="lead" hidden>No product matches your search. Send us an enquiry and we will find it.</p><div class="pmw" id="pmw" hidden><button class="btn g" id="pmb" type="button">Add / remove products</button><span>Add new products, or select several products and delete them together. Press Publish changes when done.</span></div></div></section>
 
-<section id="comparison"><div class="wrap"><h2>PPR compared with metal pipes</h2><br>
-<div class="scroll"><table><tr><th>Feature</th><th>PPR pipe</th><th>GI / metal pipe</th></tr>
-<tr><td>Rust and corrosion</td><td>Does not rust</td><td>Rusts over time</td></tr>
-<tr><td>Joints</td><td>Heat-fused, leak-free</td><td>Threaded, can leak</td></tr>
-<tr><td>Weight</td><td>Light, easy to carry</td><td>Heavy</td></tr>
-<tr><td>Scale build-up</td><td>Smooth bore, little scaling</td><td>Scales and narrows</td></tr>
-<tr><td>Hot water</td><td>Suitable for hot and cold lines</td><td>Loses heat faster</td></tr></table></div></div></section>
+<section id="comparison" class="cp"><div class="wrap"><div class="nw-panel cp-panel">
+<div class="nw-main"><span class="nw-eyebrow">Why choose PPR</span><h2>PPR compared with metal pipes</h2>
+<p class="lead">For everyday plumbing, PPR offers clear advantages over traditional GI and metal pipes: no rust, leak-free fused joints and a smooth bore that keeps water flowing freely.</p>
+<div class="cp-table" role="table" aria-label="PPR pipe compared with GI or metal pipe"><div class="cp-row cp-head" role="row"><div role="columnheader">Feature</div><div class="cp-ppr" role="columnheader"><span class="cp-pill">PPR pipe</span></div><div class="cp-gi" role="columnheader">GI / metal pipe</div></div><div class="cp-row" role="row"><div class="cp-f" role="rowheader"><span class="nw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5c3 4 6.5 7.6 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.1 9 6.5 12 2.5z"/></svg></span>Rust and corrosion</div><div class="cp-ppr" role="cell"><svg class="cp-mk y" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Does not rust</span></div><div class="cp-gi" role="cell"><svg class="cp-mk n" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Rusts over time</span></div></div><div class="cp-row" role="row"><div class="cp-f" role="rowheader"><span class="nw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h4v6H9v3h6V9h-2V3h4v8h-2v3h-2v7h-2v-7H9v-3H7z"/></svg></span>Joints</div><div class="cp-ppr" role="cell"><svg class="cp-mk y" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Heat-fused, leak-free</span></div><div class="cp-gi" role="cell"><svg class="cp-mk n" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Threaded, can leak</span></div></div><div class="cp-row" role="row"><div class="cp-f" role="rowheader"><span class="nw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a2.5 2.5 0 0 1 2.4 3.2H18l3 14H3l3-14h3.6A2.5 2.5 0 0 1 12 3z"/></svg></span>Weight</div><div class="cp-ppr" role="cell"><svg class="cp-mk y" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Light, easy to carry</span></div><div class="cp-gi" role="cell"><svg class="cp-mk n" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Heavy</span></div></div><div class="cp-row" role="row"><div class="cp-f" role="rowheader"><span class="nw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm0 4a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg></span>Scale build-up</div><div class="cp-ppr" role="cell"><svg class="cp-mk y" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Smooth bore, little scaling</span></div><div class="cp-gi" role="cell"><svg class="cp-mk n" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Scales and narrows</span></div></div><div class="cp-row" role="row"><div class="cp-f" role="rowheader"><span class="nw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3h4v10.3a4.5 4.5 0 1 1-4 0zm1 6v5.2a2.6 2.6 0 1 0 2 0V9z"/></svg></span>Hot water</div><div class="cp-ppr" role="cell"><svg class="cp-mk y" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 16.2 5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg><span>Suitable for hot and cold lines</span></div><div class="cp-gi" role="cell"><svg class="cp-mk n" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.3 7.1 16.9 5.7 12 10.6 7.1 5.7 5.7 7.1l4.9 4.9-4.9 4.9 1.4 1.4 4.9-4.9 4.9 4.9 1.4-1.4-4.9-4.9z"/></svg><span>Loses heat faster</span></div></div></div></div>
+<div class="nw-card cp-card"><span class="cp-k">PPR at a glance</span><h3>Built for hot and cold water, for decades</h3>
+<dl class="cp-facts"><div><dt>Working temperature</dt><dd>up to 95 °C</dd></div><div><dt>Pipe sizes</dt><dd>16–630 mm</dd></div><div><dt>Pressure classes</dt><dd>PN 10–25</dd></div><div><dt>Thermal expansion (FR pipes)</dt><dd>~70% lower</dd></div></dl>
+<a class="btn cp-btn" href="#products" id="cpgo">View PPR products</a></div>
+</div></div></section>
 
 <section class="alt" id="installation"><div class="wrap"><h2>Successful installation</h2><div class="empty">Photos of completed pipe and pump installations will appear here.</div></div></section>
 <section id="certificate"><div class="wrap"><h2>Certificate</h2><div class="empty">GST registration and product quality certificates will appear here.</div></div></section>
@@ -234,7 +257,7 @@ function mark(){dirty++;flag()}
 function flag(){G("pub").textContent="Publish changes ("+dirty+")";G("am").textContent="Unpublished changes: "+dirty+". Press Publish changes to update the live site."}
 var PREV={};function pic(u,a,c){if(!u||!(u.indexOf("/_blob/")===0||u.indexOf("images/")===0||u.indexOf("data:image/jpeg;base64,")===0))return null;var i=el("img",c);i.src=PREV[u]||u;i.alt=a;i.loading="lazy";return i}
 function show(){
-$("[data-bind]").forEach(function(n){n.textContent=D[n.dataset.bind]});(function(){var p=G("nwp");if(!p)return;p.textContent=P.length;var c={};P.forEach(function(x){c[x.cat]=1});G("nwc").textContent=Object.keys(c).length;var br=document.querySelectorAll(".gl-brands li").length;if(br)G("nwb").textContent=br})();
+$("[data-bind]").forEach(function(n){n.textContent=D[n.dataset.bind]});(function(){var g=G("cpgo");if(!g)return;g.addEventListener("click",function(){var c=G("cat");if([].some.call(c.options,function(o){return o.value=="PPR pipes and fittings"})){c.value="PPR pipes and fittings";render()}})})();(function(){var p=G("nwp");if(!p)return;p.textContent=P.length;var c={};P.forEach(function(x){c[x.cat]=1});G("nwc").textContent=Object.keys(c).length;var br=document.querySelectorAll(".gl-brands li").length;if(br)G("nwb").textContent=br})();
 var w=digits(D.wa),link="https://wa.me/"+w+"?text="+encodeURIComponent("Hello "+D.business+", I would like to enquire about ");
 $("[data-wa]").forEach(function(a){a.href=link});$("[data-sms]").forEach(function(a){a.href="sms:+"+w});
 $("[data-wa-text]").forEach(function(a){a.href=link;a.textContent="+"+w.slice(0,2)+" "+w.slice(2,7)+" "+w.slice(7)});
